@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>अनिकेत कानडे – Resume Roast</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;800&family=Mukta:wght@400;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{--bg:#eee9ff;--ink:#2a2350;--lav:#cfc4ff;--peach:#ffd3bf;--mint:#bff0dc;--sun:#fff0a8;--pink:#ffc2dd;--card:#fffffff0}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.75 "Mukta",system-ui,sans-serif;overflow-x:hidden}
+.blob{position:fixed;border-radius:50%;filter:blur(70px);opacity:.7;z-index:-2;animation:drift 18s ease-in-out infinite alternate}
+.b1{width:380px;height:380px;background:var(--peach);top:-80px;left:-90px}
+.b2{width:420px;height:420px;background:var(--mint);bottom:-120px;right:-100px;animation-delay:-6s}
+.b3{width:300px;height:300px;background:var(--pink);top:45%;left:55%;animation-delay:-11s}
+@keyframes drift{to{transform:translate(60px,-50px) scale(1.15)}}
+#words{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+#words span{position:absolute;bottom:-40px;font:500 15px "JetBrains Mono",monospace;opacity:.18;animation:rise linear forwards}
+@keyframes rise{to{transform:translateY(-110vh) rotate(8deg)}}
+main{max-width:860px;margin:0 auto;padding:40px 20px 70px}
+h1,h2,.hd{font-family:"Baloo 2",sans-serif;font-weight:800;line-height:1.2}
+h1{font-size:clamp(32px,7vw,56px);margin:26px 0 12px}
+h1 mark{background:linear-gradient(transparent 55%,var(--sun) 55%);color:inherit;padding:0 .1em}
+h2{font-size:30px;margin:64px 0 6px}
+.sub{opacity:.7;margin:0 0 18px;font-size:16px}
+.win{background:var(--ink);color:#e9e4ff;border-radius:18px;box-shadow:10px 10px 0 var(--lav);overflow:hidden}
+.bar{display:flex;gap:7px;padding:12px 16px;background:#3a3270}
+.bar i{width:12px;height:12px;border-radius:50%;background:var(--peach)}.bar i:nth-child(2){background:var(--sun)}.bar i:nth-child(3){background:var(--mint)}
+pre{margin:0;padding:18px 20px;font:500 15px/1.8 "JetBrains Mono",monospace;min-height:210px;white-space:pre-wrap}
+.k{color:var(--pink)}.g{color:var(--mint)}.cur{display:inline-block;width:9px;height:1em;background:var(--sun);vertical-align:-2px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.replay{margin:14px 0 0}
+.btn{font:800 18px "Baloo 2",sans-serif;background:var(--ink);color:var(--sun);border:0;border-radius:999px;padding:8px 22px;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-2px) rotate(-1deg)}
+.btn:focus-visible,.card:focus-visible,.tab:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;align-items:start}
+.card{border-radius:22px;padding:18px 20px;cursor:pointer;border:2px solid var(--ink);transition:transform .2s,box-shadow .2s;box-shadow:5px 5px 0 var(--ink)}
+.card:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--ink)}
+.card .hd{font-size:23px;display:flex;justify-content:space-between;align-items:center}
+.card .hd:after{content:"+";transition:transform .3s}
+.card.open .hd:after{transform:rotate(135deg)}
+.body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s}
+.card.open .body{grid-template-rows:1fr}
+.body p{overflow:hidden;margin:0;font-size:17px}
+.card.open .body p{padding-top:10px}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.tab{font:800 17px "Baloo 2",sans-serif;border:2px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);padding:6px 18px;cursor:pointer}
+.tab[aria-selected=true]{background:var(--ink);color:var(--sun)}
+.panel{background:var(--card);border:2px solid var(--ink);border-radius:22px;padding:22px;box-shadow:5px 5px 0 var(--ink);min-height:120px;animation:pop .35s}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}}
+.panel .hd{font-size:24px;margin-bottom:6px}
+.machine{background:var(--sun);border:2px solid var(--ink);border-radius:26px;padding:26px;text-align:center;box-shadow:6px 6px 0 var(--ink)}
+#line{font:800 23px/1.5 "Baloo 2",sans-serif;min-height:4.6em;display:flex;align-items:center;justify-content:center}
+#line.shake{animation:sh .4s}
+@keyframes sh{25%{transform:translateX(-8px) rotate(-1deg)}75%{transform:translateX(8px) rotate(1deg)}}
+.meter{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:26px;align-items:center}
+.gauge{position:relative}
+.gauge svg{width:100%}
+.gauge .num{position:absolute;left:0;right:0;bottom:2px;text-align:center;font:800 40px "Baloo 2",sans-serif}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:var(--card);border-radius:18px;padding:12px 14px;border:2px solid var(--ink)}
+.stat b{display:block;font:800 26px/1.2 "Baloo 2",sans-serif}
+.stat small{font-size:14px;opacity:.7}
+.q{font:800 26px/1.5 "Baloo 2",sans-serif;margin:56px 0 0;text-align:center}
+.arena{position:relative;height:210px;border:3px dashed var(--ink);border-radius:26px;margin-top:20px;overflow:hidden;background:#ffffff80}
+#nice{position:absolute;left:calc(50% - 125px);top:80px;transition:left .15s,top .15s;font-size:21px;padding:10px 26px}
+#msg{margin-top:14px;font-weight:600;text-align:center;min-height:3.4em}
+#cf{position:fixed;inset:0;pointer-events:none;z-index:9}
+footer{margin-top:50px;text-align:center;font-size:15px;opacity:.6}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .6s,transform .6s}.rv.in{opacity:1;transform:none}
+@media (max-width:640px){.meter{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div id="words"></div>
+<canvas id="cf"></canvas>
+<main>
+<section>
+<div class="win"><div class="bar"><i></i><i></i><i></i></div><pre id="term" aria-label="SQL query animation"></pre></div>
+<p class="replay"><button class="btn" id="replay">पुन्हा चालवा ▶</button></p>
+<h1><mark>अनिकेत कानडे</mark> – Resume पाहून हसू आलं, Interview चा विचार करून भीती वाटली!</h1>
+<p>भाऊ अनिकेतचा Resume पाहिला आणि पहिला विचार आला की हा माणूस Data Analyst आहे की LinkedIn वरच्या Technical शब्दांचा भंगार व्यापारी?</p>
+<p>2+ Years Experience लिहिलंय! एवढा अनुभव तर काही लोकांना आयुष्य समजायला पण लागत नाही. पण तुझा Resume वाचून वाटतं, दोन वर्षं काम करण्यापेक्षा दोन वर्षं Skills ची नावं पाठ केली आहेत.</p>
+</section>
+
+<section class="rv">
+<h2>Skills तपासणी</h2><p class="sub">कार्डवर टॅप करा</p>
+<div class="grid" id="skills"></div>
+</section>
+
+<section class="rv">
+<h2>तीन Projects</h2><p class="sub">टॅब बदला</p>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div class="panel" id="panel" role="tabpanel"></div>
+<p>तीन Projects वाचल्यावर एक गोष्ट समजली: SQL चे तेच Functions तीन वेळा वापरले की Resume मध्ये तीन Projects तयार होतात!</p>
+</section>
+
+<section class="rv">
+<h2>Roast मशीन</h2><p class="sub">बटण दाबा, नवीन Roast मिळेल</p>
+<div class="machine"><div id="line">सुरू करण्यासाठी खाली दाबा 👇</div><button class="btn" id="roast">नवीन Roast 🔥</button></div>
+</section>
+
+<section class="rv">
+<h2>अंतिम निकाल</h2>
+<div class="meter">
+<div class="gauge"><svg viewBox="0 0 200 110"><path d="M20 100A80 80 0 0 1 180 100" fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round"/><path id="arc" d="M20 100A80 80 0 0 1 180 100" fill="none" stroke="#ff7aa8" stroke-width="22" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/></svg><div class="num"><span id="pct">0</span>%</div></div>
+<div class="stats">
+<div class="stat"><b data-to="100">0</b><small>Skills (+)</small></div>
+<div class="stat"><b data-to="3">0</b><small>Projects</small></div>
+<div class="stat"><b>Premium</b><small>Confidence</small></div>
+<div class="stat"><b>Expired!</b><small>Reality Check</small></div>
+</div></div>
+<p class="sub" style="margin-top:14px">Reality Check मीटर. तुझा Resume Heavy आहे, पण Reality ची Subscription संपलीय.</p>
+<p>Microsoft Certified Power BI Data Analyst Associate! Certificate चांगलं आहे. पण Certificate भिंतीवर लावून Interview पास होत नाही. तिथे DAX पेक्षा डोकं जास्त चालवावं लागतं!</p>
+<p>भाऊ, तू Data Analyst असशीलही; पण तुझा Resume वाचून वाटतं की तू आधी Recruiter ला Impress करायला शिकलास आणि मग स्वतःलाच विश्वास बसला की तू Expert आहेस!</p>
+</section>
+
+<p class="q rv">तू Data Analyse करतोस की Recruiter किती वेळ Resume सहन करतोय याचा Analysis करतोस? 💀</p>
+<div class="arena" id="arena"><button class="btn" id="nice">काहीतरी चांगलं बोला</button></div>
+<div id="msg" aria-live="polite"></div>
+<footer>हे सगळं प्रेमाने आणि मस्करीत केलेलं आहे. वाढदिवसाच्या खूप शुभेच्छा, अनिकेत! 🎂</footer>
+</main>
+
+<script>
+const $=s=>document.querySelector(s), RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const SKILLS=[
+["SQL","var(--lav)","तुझ्या Resume मध्ये SQL इतकं आहे की SQL Server ने तुला पाहून स्वतःचा Server बंद करावा. Joins, CTEs, Subqueries, Window Functions, Triggers, Stored Procedures… भाऊ, Recruiter ने फक्त SELECT * FROM Aniket विचारलं तर तुझा आत्मविश्वास DROP होईल की काय?"],
+["Power BI","var(--peach)","Dynamic Titles आहेत, पण स्वतःच्या Career ला अजून Dynamic Direction मिळाली का? USERELATIONSHIP() वापरतोस म्हणे! भाऊ, आधी स्वतःचं आणि Reality चं Relationship मजबूत कर. Resume आणि Actual Knowledge मध्ये खूप मोठा Data Gap दिसतोय!"],
+["Python","var(--mint)","Pandas, NumPy, Matplotlib… इतके Libraries वापरतोस, पण स्वतःच्या Confidence च्या Library मध्ये एक तरी Useful Function आहे का?"],
+["Excel, VBA, Macros","var(--pink)","तुझ्या Resume मध्ये एवढे Macros आहेत की तुझ्या आयुष्यातले निर्णयसुद्धा Excel नेच घ्यायला हवेत."]];
+const PROJ=[
+["Banking Analytics","Dormant Accounts शोधतोस म्हणे. भाऊ, तुझ्या Career मधला Active Growth Account शोधायला एखादा वेगळा Project बनवावा लागेल."],
+["E-Commerce Analytics","VIP Customers, Dead Stock, Product Profitability… तुझ्या Project मध्ये सगळं आहे. फक्त तुझ्या स्वतःच्या Career चा Profit-Loss Statement कुठे आहे?"],
+["AWS Lambda + Metabase","काम Automate करतोस म्हणे. एवढं Automation केलं असेल तर स्वतःचा Interview पण Automate कर. कदाचित तिथे तरी Selection होईल!"]];
+const ROASTS=[
+"Data Analyst आहे की LinkedIn वरच्या Technical शब्दांचा भंगार व्यापारी?",
+"दोन वर्षं काम करण्यापेक्षा दोन वर्षं Skills ची नावं पाठ केली आहेत.",
+"SQL Server ने तुला पाहून स्वतःचा Server बंद करावा.",
+"तुझ्या Career चा Profit-Loss Statement कुठे आहे?",
+"Certificate भिंतीवर लावून Interview पास होत नाही.",
+"Resume ची गोष्ट सांगताना Recruiter झोपला नाही पाहिजे!",
+"PDF उघडताना Laptop ला वाटलं: माझ्या RAM मध्ये एवढं Knowledge मावणार नाही!",
+"स्वतःचा Interview पण Automate कर. कदाचित तिथे तरी Selection होईल!"];
+
+/* floating tech words */
+if(!RM){const W=["SELECT","JOIN","DAX","CTE","GROUP BY","NULL","pandas","VBA","DROP","WHERE","AWS","KPI"];
+setInterval(()=>{const s=document.createElement("span");s.textContent=W[Math.random()*W.length|0];s.style.left=Math.random()*95+"%";s.style.animationDuration=(14+Math.random()*10)+"s";$("#words").append(s);setTimeout(()=>s.remove(),25000)},1100)}
+
+/* terminal typing */
+const LINES=[["k","SELECT"],["","  * "],["k","FROM"],["","  Aniket;\n\n"],["g","-- 1 row returned\n"],["","name        : अनिकेत कानडे\nexperience  : 2+ वर्षं\nskills      : 100+\nprojects    : 3\nconfidence  : Premium\n"],["k","status      : DROP ⚠ (Reality not found)"]];
+let run=0;
+async function type(){
+  const id=++run,t=$("#term");t.innerHTML="";
+  for(const[c,txt]of LINES){
+    const sp=document.createElement("span");if(c)sp.className=c;t.append(sp);
+    for(const ch of txt){if(id!==run)return;sp.textContent+=ch;if(!RM)await new Promise(r=>setTimeout(r,ch==="\n"?120:28))}
+    if(txt.startsWith("  Aniket"))await new Promise(r=>setTimeout(r,RM?0:700));
+  }
+  const cur=document.createElement("span");cur.className="cur";t.append(cur);
+}
+$("#replay").onclick=type;type();
+
+/* skills cards */
+$("#skills").innerHTML=SKILLS.map(s=>`<div class="card" tabindex="0" role="button" aria-expanded="false" style="background:${s[1]}"><div class="hd">${s[0]}</div><div class="body"><p>${s[2]}</p></div></div>`).join("");
+$("#skills").addEventListener("click",e=>{const c=e.target.closest(".card");if(c){c.classList.toggle("open");c.setAttribute("aria-expanded",c.classList.contains("open"))}});
+$("#skills").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();e.target.click()}});
+
+/* project tabs */
+function show(i){document.querySelectorAll(".tab").forEach((b,j)=>b.setAttribute("aria-selected",i===j));const p=$("#panel");p.style.animation="none";p.offsetHeight;p.style.animation="";p.innerHTML=`<div class="hd">${i+1}. ${PROJ[i][0]}</div><p style="margin:0">${PROJ[i][1]}</p>`}
+$("#tabs").innerHTML=PROJ.map((p,i)=>`<button class="tab" role="tab">${p[0]}</button>`).join("");
+document.querySelectorAll(".tab").forEach((b,i)=>b.onclick=()=>show(i));show(0);
+
+/* roast machine */
+let last=-1;
+$("#roast").onclick=()=>{let i;do{i=Math.random()*ROASTS.length|0}while(i===last);last=i;const l=$("#line");l.classList.remove("shake");l.offsetHeight;l.classList.add("shake");l.textContent=ROASTS[i]};
+
+/* reveal + counters + gauge */
+function count(el,to,fmt,ms=1400){if(RM){el.textContent=fmt(to);return}const t0=performance.now();(function f(t){const k=Math.min((t-t0)/ms,1);el.textContent=fmt(Math.round(to*(1-Math.pow(1-k,3))));if(k<1)requestAnimationFrame(f)})(t0)}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add("in");io.unobserve(e.target);
+  if(e.target.querySelector("#arc")){$("#arc").style.transition="stroke-dasharray 1.6s ease";$("#arc").setAttribute("stroke-dasharray","12 100");count($("#pct"),12,v=>v);
+    e.target.querySelectorAll("[data-to]").forEach(b=>count(b,+b.dataset.to,v=>v+(b.dataset.to==="100"?"+":"")))}}),{threshold:.25});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+
+/* confetti */
+const cv=$("#cf"),cx=cv.getContext("2d");let ps=[];
+function size(){cv.width=innerWidth;cv.height=innerHeight}size();addEventListener("resize",size);
+function boom(){const C=["#ff7aa8","#ffd3bf","#bff0dc","#fff0a8","#cfc4ff","#2a2350"];
+  for(let i=0;i<160;i++)ps.push({x:innerWidth/2,y:innerHeight*.6,vx:(Math.random()-.5)*18,vy:-Math.random()*18-4,r:Math.random()*7+4,c:C[i%6],a:Math.random()*6});
+  if(!RM)(function f(){cx.clearRect(0,0,cv.width,cv.height);ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.45;p.a+=.2;cx.fillStyle=p.c;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);cx.restore()});ps=ps.filter(p=>p.y<cv.height+20);if(ps.length)requestAnimationFrame(f);else cx.clearRect(0,0,cv.width,cv.height)})()}
+
+/* runaway button */
+const FINAL="बरं बाबा. वाढदिवसाच्या खूप शुभेच्छा अनिकेत! या वर्षी Offer Letter येवो आणि Resume सुद्धा खरं वाटो. 🎉";
+const T=["खूप हळू!","चांगला प्रयत्न.","तो दिसतो त्यापेक्षा वेगवान आहे.","खरंच प्रयत्न करतोयस का?","जवळपास… पण नाही."];
+const btn=$("#nice"),ar=$("#arena"),msg=$("#msg");let n=0;
+function dodge(){if(n>=6)return;n++;
+  if(n===6){btn.style.left="calc(50% - 125px)";btn.style.top="80px";btn.textContent="ठीक आहे 🎂";msg.textContent=FINAL;boom();return}
+  btn.style.left=Math.random()*(ar.clientWidth-btn.offsetWidth)+"px";btn.style.top=Math.random()*(ar.clientHeight-btn.offsetHeight)+"px";msg.textContent=T[(n-1)%T.length]+" ("+n+"/6)"}
+btn.addEventListener("mouseenter",dodge);
+btn.addEventListener("touchstart",e=>{if(n<6){e.preventDefault();dodge()}},{passive:false});
+btn.addEventListener("click",()=>{if(n>=6){msg.textContent=FINAL;boom()}});
+</script>
+</body>
+</html>
